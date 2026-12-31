@@ -1,4 +1,18 @@
 ---
+import { getClientIp } from "../lib/get-client-ip";
+
+const clientIp = getClientIp(Astro.request, Astro.clientAddress);
+const timestamp = new Date().toISOString();
+const userAgent = Astro.request.headers.get("user-agent") || "Unknown Device";
+
+console.log(
+  JSON.stringify({
+    timestamp,
+    ip: clientIp,
+    userAgent,
+    path: Astro.url.pathname,
+  }),
+);
 ---
 
 <html lang="en">
